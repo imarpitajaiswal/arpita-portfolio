@@ -23,7 +23,7 @@ export default function About() {
             </h2>
           </div>
           <h3 className="text-3xl font-semibold text-white tracking-tight mt-2">
-            Building systems that <span className="text-gray-500 italic">reason</span> and scale.
+            From a question to a working model.
           </h3>
         </motion.div>
 
@@ -36,23 +36,23 @@ export default function About() {
           className="md:w-2/3 max-w-2xl font-body space-y-8"
         >
           <p className="text-lg md:text-xl leading-relaxed text-gray-400">
-            I am an <strong className="text-gray-200 font-medium">AI Engineer and Full Stack Developer</strong> with a Master of Computer Applications. I specialize in bridging the gap between foundational LLM research and production-grade web architectures. 
+            I hold an MCA in Artificial Intelligence and Machine Learning. I work with Python to turn document collections and operational data into tools that help people make decisions.
           </p>
 
           <div className="space-y-4">
-            <p className="text-lg md:text-xl leading-relaxed text-gray-400">My core focus areas include:</p>
+            <p className="text-lg md:text-xl leading-relaxed text-gray-400">What I work on</p>
             <ul className="space-y-3 text-gray-300">
               <li className="flex items-start gap-3">
                 <span className="text-gray-500 mt-1">▹</span>
-                <span><strong className="text-white">Agentic Workflows:</strong> Orchestrating multi-agent systems for autonomous task execution and complex reasoning.</span>
+                <span><strong className="text-white">Machine learning</strong> · Comparing classifiers and showing how a decision threshold changes a review queue.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-gray-500 mt-1">▹</span>
-                <span><strong className="text-white">RAG Infrastructure:</strong> Designing low-latency retrieval systems utilizing advanced vector embeddings to guarantee zero-hallucination outputs.</span>
+                <span><strong className="text-white">Document retrieval</strong> · Finding relevant passages with vector search before asking a language model to answer.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-gray-500 mt-1">▹</span>
-                <span><strong className="text-white">Scalable Full Stack:</strong> Building high-throughput Node.js/Next.js backends capable of processing complex data at scale.</span>
+                <span><strong className="text-white">Data analysis</strong> · Investigating anomalies and making the assumptions behind a dashboard visible.</span>
               </li>
             </ul>
           </div>
@@ -60,18 +60,18 @@ export default function About() {
           {/* Hard Metrics */}
           <div className="flex flex-col sm:flex-row gap-6 pt-6 border-t border-white/5">
              <div className="flex flex-col">
-                <span className="text-3xl font-semibold text-white tracking-tight">500+</span>
-                <span className="text-sm font-mono text-gray-500 uppercase tracking-wider mt-1">Tx/sec Processed</span>
+                <span className="text-3xl font-semibold text-white tracking-tight">3</span>
+                <span className="text-sm font-mono text-gray-500 uppercase tracking-wider mt-1">Internships</span>
              </div>
              <div className="hidden sm:block w-[1px] h-12 bg-white/10" />
              <div className="flex flex-col">
-                <span className="text-3xl font-semibold text-white tracking-tight">99.9%</span>
-                <span className="text-sm font-mono text-gray-500 uppercase tracking-wider mt-1">Data Integrity</span>
+                <span className="text-3xl font-semibold text-white tracking-tight">1,200</span>
+                <span className="text-sm font-mono text-gray-500 uppercase tracking-wider mt-1">Synthetic orders</span>
              </div>
              <div className="hidden sm:block w-[1px] h-12 bg-white/10" />
              <div className="flex flex-col">
-                <span className="text-3xl font-semibold text-white tracking-tight">0</span>
-                <span className="text-sm font-mono text-gray-500 uppercase tracking-wider mt-1">Hallucinations</span>
+                <span className="text-3xl font-semibold text-white tracking-tight">3</span>
+                <span className="text-sm font-mono text-gray-500 uppercase tracking-wider mt-1">Classifiers compared</span>
              </div>
           </div>
         </motion.div>

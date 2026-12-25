@@ -6,13 +6,13 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Arpita Jaiswal | AI Engineer",
-  description: "AI Engineer specializing in Agentic workflows, scalable LLM infrastructure, and high-performance web applications.",
-  keywords: ["AI Engineer", "Full Stack Developer", "Machine Learning", "Next.js", "Python", "Arpita Jaiswal"],
+  title: "Arpita Jaiswal | AI/ML Engineer",
+  description: "Explore Python projects in machine learning, document retrieval and logistics analytics by Arpita Jaiswal.",
+  keywords: ["AI Engineer", "Generative AI", "Machine Learning", "Next.js", "Python", "Arpita Jaiswal"],
   authors: [{ name: "Arpita Jaiswal" }],
   openGraph: {
-    title: "Arpita Jaiswal | AI Engineer",
-    description: "Architecting Intelligent Systems and scalable LLM infrastructure.",
+    title: "Arpita Jaiswal | AI/ML Engineer",
+    description: "Explore Python projects in machine learning, document retrieval and logistics analytics by Arpita Jaiswal.",
     url: "https://arpita-portfolio-puce.vercel.app",
     siteName: "Arpita Jaiswal Portfolio",
     locale: "en_US",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arpita Jaiswal | AI Engineer",
-    description: "Architecting Intelligent Systems and scalable LLM infrastructure.",
+    title: "Arpita Jaiswal | AI/ML Engineer",
+    description: "Explore Python projects in machine learning, document retrieval and logistics analytics by Arpita Jaiswal.",
   },
 };
 

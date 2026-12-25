@@ -5,36 +5,44 @@ import { FaGraduationCap, FaBriefcase, FaTrophy, FaCode } from 'react-icons/fa';
 
 const timelineData = [
   {
-    year: "2026 - Present",
-    title: "AI Engineer & Tech Speaker",
-    organization: "Professional Network",
-    description: "Architecting Agentic AI workflows and presenting on modern AI ecosystems at professional tech summits across Noida and the NCR region.",
-    icon: FaBriefcase,
-    color: "primary"
+    "year": "Aug – Dec 2026",
+    "title": "Machine Learning Intern",
+    "organization": "Unified Mentor Private Limited",
+    "description": "Built delivery risk, route analysis, segmentation and profitability projects. Documented the assumptions behind models and dashboards.",
+    "icon": FaBriefcase,
+    "color": "primary"
   },
   {
-    year: "2024 - 2026",
-    title: "Full Stack AI Developer",
-    organization: "Independent Builder",
-    description: "Developed and deployed highly scalable solutions, including DocuMind and SkillMatch-AI, bridging the gap between machine learning and functional UIs.",
-    icon: FaCode,
-    color: "secondary"
+    "year": "Jun – Jul 2026",
+    "title": "Python Development Intern",
+    "organization": "QSkill",
+    "description": "Built a Flask sentiment API, a regression model on synthetic housing data and a Gemini assistant with search tools.",
+    "icon": FaCode,
+    "color": "secondary"
   },
   {
-    year: "2025",
-    title: "Master of Computer Applications",
-    organization: "Amity University",
-    description: "Graduated with honors. Specialized in Artificial Intelligence, Data Structures, and Advanced Algorithm Design.",
-    icon: FaGraduationCap,
-    color: "primary"
+    "year": "Jan – Jul 2026",
+    "title": "AI/ML Intern",
+    "organization": "QSkill",
+    "description": "Trained a logistic regression classifier on Iris data using stratified sampling and feature scaling. Evaluated predictions on a held-out set.",
+    "icon": FaCode,
+    "color": "primary"
   },
   {
-    year: "2023",
-    title: "Bachelor of Computer Applications & Mathematics",
-    organization: "University of Delhi",
-    description: "Achieved top departmental rankings and earned several awards throughout the program.",
-    icon: FaTrophy,
-    color: "secondary"
+    "year": "2023 – 2025",
+    "title": "Master of Computer Applications",
+    "organization": "Amity University Online",
+    "description": "Artificial Intelligence and Machine Learning · CGPA 8.50/10",
+    "icon": FaGraduationCap,
+    "color": "secondary"
+  },
+  {
+    "year": "2020 – 2023",
+    "title": "B.A. Programme",
+    "organization": "Kalindi College, University of Delhi",
+    "description": "Computer Applications and Mathematics · CGPA 8.56/10",
+    "icon": FaTrophy,
+    "color": "primary"
   }
 ];
 

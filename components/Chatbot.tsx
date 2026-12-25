@@ -12,7 +12,7 @@ interface Message {
 
 export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
-    { id: '1', role: 'ai', text: "Hello! I am Arpita's personal AI agent. You can ask me about her skills, projects, or experience. How can I help you today?" }
+    { id: '1', role: 'ai', text: "Ask about Arpita’s skills, projects or experience. This guide uses predefined answers." }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -35,15 +35,15 @@ export default function Chatbot() {
 
     // Simulate network delay and AI thinking
     setTimeout(() => {
-      let aiResponse = "I'm currently running in demo mode! To see my full Agentic capabilities, Arpita will connect my neural pathways to the OpenAI API soon.";
+      let aiResponse = "Try asking about projects, skills or experience.";
       
       const lowerInput = userMsg.text.toLowerCase();
-      if (lowerInput.includes('who is') || lowerInput.includes('about')) {
-        aiResponse = "Arpita is a highly skilled AI Engineer and Full Stack Developer. She specializes in building scalable web architectures and intelligent Agentic AI systems.";
+      if (lowerInput.includes('experience') || lowerInput.includes('who is') || lowerInput.includes('about')) {
+        aiResponse = "Arpita completed an MCA in AI and ML and worked on machine learning and Python projects at Unified Mentor and QSkill.";
       } else if (lowerInput.includes('skills') || lowerInput.includes('tech')) {
-        aiResponse = "Her core stack includes Python, LangChain, Next.js, React, Node.js, FastAPI, AWS, and advanced Machine Learning/Vector Database integrations.";
+        aiResponse = "Arpita works with Python, scikit-learn, LangChain, LangGraph, FAISS, FastAPI and Streamlit.";
       } else if (lowerInput.includes('project')) {
-        aiResponse = "She has built some incredible systems, including an Agentic AI Orchestrator, a Neural Analytics Dashboard, and an Enterprise RAG Pipeline. Check out the Projects section above!";
+        aiResponse = "Explore her PDF assistant, late delivery risk model and Nassau route analysis in Projects.";
       }
 
       setMessages(prev => [...prev, { id: (Date.now() + 1).toString(), role: 'ai', text: aiResponse }]);
@@ -88,7 +88,7 @@ export default function Chatbot() {
             </div>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white tracking-wide">ArpitaOS Agent v1.0</h4>
+            <h4 className="font-heading font-bold text-white tracking-wide">Portfolio guide</h4>
             <p className="text-xs font-mono text-primary animate-pulse">● Online & Listening</p>
           </div>
         </div>

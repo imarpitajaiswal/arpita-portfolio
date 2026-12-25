@@ -5,20 +5,20 @@ import { FaArrowRight, FaBookOpen } from 'react-icons/fa';
 
 const insights = [
   {
-    title: "Optimizing Vector Search Latency in Multi-Tenant RAG Pipelines",
-    date: "May 12, 2026",
-    readTime: "8 min read",
-    category: "Architecture",
-    excerpt: "An analysis of indexing strategies using FAISS and HNSW to reduce semantic search latency by 40% while maintaining strict data isolation in multi-tenant environments.",
-    link: "https://medium.com/@imarpitajaiswal" // Replace with actual link later
+    "title": "From Real Estate Transactions to Buyer Intelligence",
+    "date": "Nov 2026",
+    "readTime": "Medium",
+    "category": "Machine learning",
+    "excerpt": "How I turned property records into buyer features, compared clustering methods and separated research findings from a synthetic dashboard demo.",
+    "link": "https://imarpitajaiswal.medium.com/from-real-estate-transactions-to-buyer-intelligence-building-an-end-to-end-machine-learning-and-cdf92e510a8a"
   },
   {
-    title: "Architecting Fault-Tolerant LLM Agents with LangGraph",
-    date: "April 28, 2026",
-    readTime: "12 min read",
-    category: "Agentic AI",
-    excerpt: "Exploring stateful, cyclical graph architectures to seamlessly handle LLM API failures, rate limits, and contextual hallucination recovery in production systems.",
-    link: "https://medium.com/@imarpitajaiswal" // Replace with actual link later
+    "title": "Supply Chain Profitability Intelligence",
+    "date": "Nov 2026",
+    "readTime": "Medium",
+    "category": "Analytics",
+    "excerpt": "Why leading in profit and leading in margin can mean different things, and how I explored both in a Streamlit dashboard.",
+    "link": "https://imarpitajaiswal.medium.com/supply-chain-profitability-intelligence-building-an-interactive-analytics-framework-with-python-5a5de30c4676"
   }
 ];
 
@@ -42,7 +42,7 @@ export default function Insights() {
           </h3>
         </div>
         <a 
-          href="https://medium.com/@imarpitajaiswal" 
+          href="https://imarpitajaiswal.medium.com/" 
           target="_blank"
           rel="noopener noreferrer"
           className="text-sm font-medium text-gray-400 hover:text-white transition-colors flex items-center gap-2"

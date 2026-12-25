@@ -5,11 +5,12 @@ import { FaGithub, FaExternalLinkAlt, FaDatabase, FaBrain, FaFileAlt, FaServer, 
 
 const projects = [
   {
-    title: "DocuMind (RAG Architecture)",
-    description: "Engineered a production-ready RAG pipeline utilizing FAISS indexing and semantic chunking. Implemented a cross-encoder re-ranking step to achieve high retrieval accuracy and mitigate LLM hallucinations on proprietary datasets.",
-    tech: ["Python", "FAISS", "LangChain", "OpenAI API"],
-    github: "https://github.com/imarpitajaiswal/DocuMind",
-    live: "https://github.com/imarpitajaiswal/DocuMind",
+    title: "PDF Question Answering",
+    description: "Search one PDF with local embeddings and FAISS. A Groq model receives the question and up to three passages to generate an answer.",
+    tech: ["Python","LangChain","FAISS","Groq"],
+    github: "https://github.com/imarpitajaiswal/enterprise-doc-intelligence",
+    live: "https://github.com/imarpitajaiswal/enterprise-doc-intelligence/blob/main/src/document_processor.py",
+    detail: "PDF processing",
     Visual: () => (
       <div className="flex items-center justify-center w-full h-full gap-2 text-gray-500">
         <div className="flex flex-col items-center gap-1 z-10">
@@ -34,11 +35,12 @@ const projects = [
     )
   },
   {
-    title: "SkillMatch-AI Engine",
-    description: "Developed a semantic NLP screening engine. Transitioned from legacy heuristics to dense vector embeddings (SentenceTransformers) with Cosine Similarity, significantly improving matching precision across edge-case job descriptions.",
-    tech: ["FastAPI", "Transformers", "Python", "Vector Math"],
-    github: "https://github.com/imarpitajaiswal/SkillMatch-AI",
-    live: "https://github.com/imarpitajaiswal/SkillMatch-AI",
+    title: "Late Delivery Risk",
+    description: "Compare three classifiers on 1,200 synthetic orders. Adjust the threshold to see which shipments enter the review queue and which delays slip through.",
+    tech: ["Python","scikit-learn","Streamlit"],
+    github: "https://github.com/imarpitajaiswal/apl-late-delivery-risk",
+    live: "https://github.com/imarpitajaiswal/apl-late-delivery-risk/blob/main/risk.py",
+    detail: "Model code",
     Visual: () => (
       <div className="flex items-center justify-center w-full h-full gap-3 text-gray-500">
         <div className="flex flex-col gap-2 z-10">
@@ -50,24 +52,25 @@ const projects = [
         </div>
         <div className="flex flex-col items-center gap-1 z-10">
           <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center"><FaCogs className="animate-[spin_4s_linear_infinite]" /></div>
-          <span className="text-[9px] font-mono uppercase tracking-widest">Embed</span>
+          <span className="text-[9px] font-mono uppercase tracking-widest">Model</span>
         </div>
         <div className="w-6 h-[1px] border-t border-dashed border-gray-600 relative">
            <motion.div animate={{ x: [0, 24] }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear", delay: 0.6 }} className="absolute -top-[2px] left-0 w-1 h-1 rounded-full bg-gray-300" />
         </div>
         <div className="flex flex-col items-center gap-1 z-10">
-          <div className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs text-white">0.92</div>
-          <span className="text-[9px] font-mono uppercase tracking-widest">Score</span>
+          <div className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs text-white">ML</div>
+          <span className="text-[9px] font-mono uppercase tracking-widest">Risk</span>
         </div>
       </div>
     )
   },
   {
-    title: "Smart-Expense Pipeline",
-    description: "Architected a high-throughput financial data pipeline using Node.js asynchronous event loops. Optimized backend API response times to <50ms for concurrent transactional inserts and real-time dashboard aggregations.",
-    tech: ["Next.js", "Node.js", "PostgreSQL", "Redis"],
-    github: "https://github.com/imarpitajaiswal/Smart-Expense-Tracker",
-    live: "https://github.com/imarpitajaiswal/Smart-Expense-Tracker",
+    title: "Nassau Shipping Routes",
+    description: "Explore unusual order-to-ship intervals across routes. Switch between recorded dates, screened values and a scenario to see how assumptions affect conclusions.",
+    tech: ["Python","Data validation","Streamlit"],
+    github: "https://github.com/imarpitajaiswal/nassau-shipping-routes",
+    live: "https://github.com/imarpitajaiswal/nassau-shipping-routes/blob/main/docs/research-paper.pdf",
+    detail: "Research report",
     Visual: () => (
       <div className="flex items-center justify-center w-full h-full gap-2 text-gray-500">
         <div className="flex flex-col items-center gap-1 z-10">
@@ -79,7 +82,7 @@ const projects = [
         </div>
         <div className="flex flex-col items-center gap-1 z-10">
           <div className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center"><FaServer /></div>
-          <span className="text-[9px] font-mono uppercase tracking-widest">API</span>
+          <span className="text-[9px] font-mono uppercase tracking-widest">Audit</span>
         </div>
         <div className="w-8 h-[1px] border-t border-dashed border-gray-600 relative">
            <motion.div animate={{ x: [0, 32] }} transition={{ repeat: Infinity, duration: 1, ease: "linear", delay: 0.5 }} className="absolute -top-[2px] left-0 w-1 h-1 rounded-full bg-gray-300" />
@@ -105,10 +108,10 @@ export default function Projects() {
         className="mb-16 space-y-3"
       >
         <h2 className="text-sm font-mono tracking-widest text-gray-500 uppercase">
-          Deployed Architecture
+          Project portfolio
         </h2>
         <h3 className="text-3xl md:text-4xl font-semibold text-white tracking-tight">
-          Featured Engineering
+          Applied AI and analytics
         </h3>
       </motion.div>
 
@@ -150,7 +153,7 @@ export default function Projects() {
                   <FaGithub className="text-lg" /> Source
                 </a>
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors">
-                  <FaExternalLinkAlt className="text-sm" /> Demo
+                  <FaExternalLinkAlt className="text-sm" /> {project.detail}
                 </a>
               </div>
             </div>

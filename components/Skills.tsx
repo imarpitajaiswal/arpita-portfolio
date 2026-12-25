@@ -3,21 +3,66 @@
 import { motion, Variants } from 'framer-motion';
 
 const skills = [
-  { name: 'Agentic AI', color: 'primary' },
-  { name: 'Python', color: 'secondary' },
-  { name: 'LangChain', color: 'primary' },
-  { name: 'OpenAI APIs', color: 'secondary' },
-  { name: 'Next.js', color: 'primary' },
-  { name: 'React.js', color: 'secondary' },
-  { name: 'Machine Learning', color: 'primary' },
-  { name: 'Hugging Face', color: 'secondary' },
-  { name: 'Vector Databases', color: 'primary' },
-  { name: 'FastAPI', color: 'secondary' },
-  { name: 'Node.js', color: 'primary' },
-  { name: 'AWS', color: 'secondary' },
-  { name: 'Docker', color: 'primary' },
-  { name: 'SQL', color: 'secondary' },
-  { name: 'GitHub', color: 'primary' }
+  {
+    "name": "Python",
+    "color": "primary"
+  },
+  {
+    "name": "Machine Learning",
+    "color": "secondary"
+  },
+  {
+    "name": "Generative AI",
+    "color": "primary"
+  },
+  {
+    "name": "SQL fundamentals",
+    "color": "secondary"
+  },
+  {
+    "name": "LangChain",
+    "color": "primary"
+  },
+  {
+    "name": "RAG",
+    "color": "secondary"
+  },
+  {
+    "name": "scikit-learn",
+    "color": "primary"
+  },
+  {
+    "name": "LangGraph",
+    "color": "secondary"
+  },
+  {
+    "name": "pandas",
+    "color": "primary"
+  },
+  {
+    "name": "FAISS",
+    "color": "secondary"
+  },
+  {
+    "name": "FastAPI",
+    "color": "primary"
+  },
+  {
+    "name": "Streamlit",
+    "color": "secondary"
+  },
+  {
+    "name": "Hugging Face",
+    "color": "primary"
+  },
+  {
+    "name": "Docker",
+    "color": "secondary"
+  },
+  {
+    "name": "Git",
+    "color": "primary"
+  }
 ];
 
 const containerVariants: Variants = {

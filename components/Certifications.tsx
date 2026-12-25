@@ -5,28 +5,28 @@ import { FaExternalLinkAlt, FaShieldAlt } from 'react-icons/fa';
 
 const certificates = [
   {
-    title: "Discovering the Autonomous Enterprise",
-    issuer: "SAP Learning",
-    date: "May 2026",
-    link: "https://www.linkedin.com/in/imarpitajaiswal",
+    "title": "Discovering the Autonomous Enterprise",
+    "issuer": "SAP Learning",
+    "date": "May 2026",
+    "link": "https://www.linkedin.com/in/imarpitajaiswal/"
   },
   {
-    title: "Advanced Machine Learning & AI",
-    issuer: "DeepLearning.AI",
-    date: "2025",
-    link: "https://www.linkedin.com/in/imarpitajaiswal",
+    "title": "Introducing SAP Joule for Consultants",
+    "issuer": "SAP Learning",
+    "date": "May 2026",
+    "link": "https://www.linkedin.com/in/imarpitajaiswal/"
   },
   {
-    title: "Full Stack Engineering Path",
-    issuer: "Codecademy",
-    date: "Aug 2024",
-    link: "https://www.linkedin.com/in/imarpitajaiswal",
+    "title": "Artificial Intelligence & Machine Learning",
+    "issuer": "Internshala Trainings",
+    "date": "2026",
+    "link": "https://www.linkedin.com/in/imarpitajaiswal/"
   },
   {
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    date: "2024",
-    link: "https://www.linkedin.com/in/imarpitajaiswal",
+    "title": "Programming in Python with AI",
+    "issuer": "Internshala Trainings",
+    "date": "2026",
+    "link": "https://www.linkedin.com/in/imarpitajaiswal/"
   }
 ];
 
@@ -42,10 +42,10 @@ export default function Certifications() {
         className="mb-12 space-y-3"
       >
         <h2 className="text-sm font-mono tracking-widest text-gray-500 uppercase">
-          Verified Credentials
+          Continuing education
         </h2>
         <h3 className="text-3xl md:text-4xl font-semibold text-white tracking-tight">
-          Professional Certifications
+          Professional development
         </h3>
       </motion.div>
 
@@ -75,7 +75,7 @@ export default function Certifications() {
               {cert.title}
             </h4>
             <p className="text-gray-400 text-sm mb-8 flex-grow">
-              Issued by <span className="text-gray-300 font-medium">{cert.issuer}</span>
+              Course by <span className="text-gray-300 font-medium">{cert.issuer}</span>
             </p>
             
             {/* Verification Button - Premium Ghost Style */}
@@ -85,7 +85,7 @@ export default function Certifications() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-lg text-sm font-medium text-gray-400 bg-white/5 border border-white/5 hover:bg-white/10 hover:text-white transition-all duration-300"
             >
-              Verify Credential <FaExternalLinkAlt className="text-xs" />
+              LinkedIn profile <FaExternalLinkAlt className="text-xs" />
             </a>
           </motion.div>
         ))}

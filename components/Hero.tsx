@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export default function Hero() {
   return (
@@ -22,12 +22,12 @@ export default function Hero() {
         >
           <div className="space-y-4">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1]">
-              Architecting <br className="hidden md:block" />
-              <span className="text-gray-400">Intelligent Systems.</span>
+              Arpita <br className="hidden md:block" />
+              <span className="text-gray-400">Jaiswal</span>
             </h1>
             
             <p className="text-lg md:text-xl text-gray-400 leading-relaxed max-w-lg font-body">
-              Hi, I’m Arpita Jaiswal. An AI Engineer specializing in Agentic workflows, scalable LLM infrastructure, and high-performance web applications.
+              AI/ML engineer building document search tools and predictive models in Python. Open to fully remote roles and paid internships.
             </p>
           </div>
 
@@ -37,7 +37,7 @@ export default function Hero() {
               href="#projects"
               className="px-6 py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-gray-200 transition-colors duration-300 flex items-center justify-center"
             >
-              View Engineering Work
+              Explore projects
             </a>
             {/* Secondary CTA */}
             <a 
@@ -54,7 +54,6 @@ export default function Hero() {
             {[
               { icon: FaGithub, href: 'https://github.com/imarpitajaiswal' },
               { icon: FaLinkedin, href: 'https://www.linkedin.com/in/imarpitajaiswal' },
-              { icon: FaEnvelope, href: 'mailto:jaiswalarpita222@gmail.com' },
             ].map((social, i) => (
               <a
                 key={i}
