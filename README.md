@@ -1,6 +1,6 @@
 # Arpita Jaiswal | AI/ML & Generative AI Engineer
 
-[![Website](https://img.shields.io/badge/Live_Portfolio-Vercel-000000?style=for-the-badge&logo=vercel)](https://arpita-portfolio-puce.vercel.app/)
+[![Website](https://img.shields.io/badge/Live_Portfolio-Vercel-000000?style=for-the-badge&logo=vercel)](https://tinyurl.com/imarpitajaiswal)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Professional_Network-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/imarpitajaiswal/)
 [![GitHub](https://img.shields.io/badge/GitHub-Project_Repositories-181717?style=for-the-badge&logo=github)](https://github.com/imarpitajaiswal/)
 [![Medium](https://img.shields.io/badge/Medium-Thought_Leadership-12100E?style=for-the-badge&logo=medium)](https://medium.com/@imarpitajaiswal)
@@ -100,7 +100,7 @@ https://www.linkedin.com/in/imarpitajaiswal/
 https://github.com/imarpitajaiswal
 
 **🌐 Portfolio**  
-https://arpita-portfolio-puce.vercel.app/
+https://tinyurl.com/imarpitajaiswal
 
 **✍️ Medium (Technical Writing)**  
 https://medium.com/@imarpitajaiswal
