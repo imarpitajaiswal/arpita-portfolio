@@ -4,21 +4,21 @@ const timelineData = [
     title: "Machine Learning Intern",
     organization: "Unified Mentor Private Limited",
     description:
-      "Built delivery risk, route analysis, segmentation and profitability projects. Documented the assumptions behind models and dashboards.",
+      "I compared three delivery risk classifiers and explored how the review threshold changes the number of missed delays. I also investigated unusual shipping dates, analysed customer segments and built dashboards to compare profit with margin.",
   },
   {
     year: "Jun – Jul 2026",
     title: "Python Development Intern",
     organization: "QSkill",
     description:
-      "Built a Flask sentiment API, a regression model on synthetic housing data and a Gemini assistant with search tools.",
+      "I built a Flask API for sentiment analysis, connected a Gemini assistant to web search through function calling and trained a regression model on synthetic housing data. I evaluated the model on held-out examples using RMSE and R².",
   },
   {
     year: "Jan – Jul 2026",
     title: "AI/ML Intern",
     organization: "QSkill",
     description:
-      "Trained a logistic regression classifier on Iris data using stratified sampling and feature scaling. Evaluated predictions on a held-out set.",
+      "I built a classification pipeline for the Iris dataset. I used a stratified split to preserve the mix of classes, scaled the features and evaluated logistic regression predictions on held-out examples.",
   },
   {
     year: "2023 – 2025",
@@ -44,7 +44,15 @@ export default function Timeline() {
             className="timeline"
             id={i ? "education" : undefined}
           >
-            <h2>{label}</h2>
+            <h2>
+              {i ? (
+                label
+              ) : (
+                <>
+                  Internship <em>experience</em>
+                </>
+              )}
+            </h2>
             <div>
               {(i ? timelineData.slice(3) : timelineData.slice(0, 3)).map(
                 (t) => (

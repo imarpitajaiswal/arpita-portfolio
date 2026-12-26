@@ -1,7 +1,8 @@
 "use client";
 import { useState, useRef, type FormEvent } from "react";
-import { LuDownload, LuArrowUpRight } from "react-icons/lu";
-import { github, linkedin, email, resume } from "@/lib/projects";
+import { LuSend, LuArrowUpRight } from "react-icons/lu";
+import { ResumeButton } from "./Resume";
+import { github, linkedin, email } from "@/lib/projects";
 
 const endpoint = "https://api.web3forms.com/submit";
 // Public Web3Forms form identifier, also used by the no-JavaScript form.
@@ -73,91 +74,101 @@ export default function Contact() {
   }
   return (
     <section className="block" id="contact">
-      <div className="wrap split">
-        <div>
+      <div className="wrap">
+        <div className="center-title">
           <div className="overline">Contact</div>
-          <h2>Get in touch</h2>
-          <p>
-            Based in Delhi, India. Available for fully remote engineering roles
-            and paid internships.
-          </p>
-          <a className="direct" href={"mailto:" + email}>
-            {email} <LuArrowUpRight />
-          </a>
-          <div className="actions">
-            <a className="btn solid" download href={resume}>
-              GenAI résumé <LuDownload />
-            </a>
-            <a
-              className="btn"
-              download="Arpita-Jaiswal-AI-ML.pdf"
-              href="/resume.pdf"
-            >
-              AI/ML résumé <LuDownload />
-            </a>
-          </div>
-          <div className="social">
-            <a href={github}>
-              GitHub <LuArrowUpRight />
-            </a>
-            <a href={linkedin}>
-              LinkedIn <LuArrowUpRight />
-            </a>
-          </div>
+          <h2>
+            Let’s Work <em>Together</em>
+          </h2>
         </div>
-        <form action={endpoint} method="post" onSubmit={submit}>
-          <input name="access_key" type="hidden" value={formId} />
-          <input
-            name="subject"
-            type="hidden"
-            value="Technical portfolio enquiry"
-          />
-          <input
-            type="checkbox"
-            name="botcheck"
-            hidden
-            tabIndex={-1}
-            autoComplete="off"
-            aria-label="Leave empty"
-          />
-          <fieldset disabled={state === "sending"}>
-            <label htmlFor="name">Name</label>
+        <div className="contact-grid">
+          <div className="invitation">
+            <h3>Hiring for an AI engineering role?</h3>
+            <p>
+              I’m based in Delhi, India, and open to fully remote roles and paid
+              internships. I’m particularly interested in teams building
+              retrieval systems, agent workflows and machine learning
+              applications.
+            </p>
+            <p>
+              Share the role, your team’s technical focus and what you’re
+              building. I can walk you through a relevant project, its design
+              decisions and how I tested it.
+            </p>
+            <div className="actions">
+              <a className="btn hire" href={"mailto:" + email}>
+                Hire Me <LuSend />
+              </a>
+              <ResumeButton />
+            </div>
+            <div className="social">
+              <a href={github}>
+                GitHub <LuArrowUpRight />
+              </a>
+              <a href={linkedin}>
+                LinkedIn <LuArrowUpRight />
+              </a>
+            </div>
+            <a className="direct" href={"mailto:" + email}>
+              {email}
+            </a>
+          </div>
+          <form action={endpoint} method="post" onSubmit={submit}>
+            <input name="access_key" type="hidden" value={formId} />
             <input
-              id="name"
-              name="name"
-              autoComplete="name"
-              required
-              minLength={2}
-              maxLength={80}
+              name="subject"
+              type="hidden"
+              value="Technical portfolio enquiry"
             />
-            <label htmlFor="email">Email</label>
             <input
-              id="email"
-              type="email"
-              name="email"
-              autoComplete="email"
-              maxLength={254}
-              required
+              type="checkbox"
+              name="botcheck"
+              hidden
+              tabIndex={-1}
+              autoComplete="off"
+              aria-label="Leave empty"
             />
-            <label htmlFor="message">Message</label>
-            <textarea
-              name="message"
-              id="message"
-              minLength={10}
-              maxLength={2500}
-              required
-              rows={4}
-              placeholder="Tell me about the role or project…"
-            />
-            <button className="btn solid" type="submit">
-              {state === "sending" ? "Sending…" : "Send message"}
-              <LuArrowUpRight />
-            </button>
-          </fieldset>
-          <p role="status" className={state}>
-            {message}
-          </p>
-        </form>
+            <fieldset disabled={state === "sending"}>
+              <label htmlFor="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                placeholder="Your name"
+                autoComplete="name"
+                required
+                minLength={2}
+                maxLength={80}
+              />
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="you@company.com"
+                autoComplete="email"
+                maxLength={254}
+                required
+              />
+              <label htmlFor="message">Message</label>
+              <textarea
+                name="message"
+                id="message"
+                minLength={10}
+                maxLength={2500}
+                required
+                rows={4}
+                placeholder="Tell me about the role or project…"
+              />
+              <button className="btn send" type="submit">
+                {state === "sending" ? "Sending…" : "Send message"}
+                <LuArrowUpRight />
+              </button>
+            </fieldset>
+            <p role="status" className={state}>
+              {message}
+            </p>
+          </form>
+        </div>
       </div>
     </section>
   );

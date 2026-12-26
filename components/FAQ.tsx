@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { LuChevronDown, LuSearch } from "react-icons/lu";
-import { resume } from "@/lib/projects";
+import { LuChevronDown, LuSearch, LuMessagesSquare } from "react-icons/lu";
+import { ResumeButton } from "./Resume";
 
 const items = [
   [
@@ -30,7 +30,7 @@ const items = [
   ],
   [
     "Can I try a demo?",
-    "Explore buyer segments or compare shipping routes in the dashboards. For AI demos, use fictional data and avoid personal information.",
+    "Try the delivery risk model directly on this page, then explore the hosted apps for document retrieval, travel planning, resume analysis and business analytics. Use fictional inputs for public demos.",
     "Browse applications",
     "#apps",
   ],
@@ -41,10 +41,10 @@ const items = [
     "#experience",
   ],
   [
-    "Where can I download your résumé?",
-    "The GenAI résumé focuses on orchestration and retrieval. A separate AI/ML résumé covers predictive modelling and analytics.",
-    "Download GenAI résumé",
-    resume,
+    "Which resume should I download?",
+    "Choose Generative AI Engineer for LLM applications, RAG and orchestration. The AI/ML Engineer version focuses on model evaluation, classification and data analysis.",
+    "Download Resume",
+    "resume",
   ],
 ];
 export default function FAQ() {
@@ -66,49 +66,69 @@ export default function FAQ() {
   );
   return (
     <section id="faq" className="block">
-      <div className="wrap split">
-        <div>
-          <div className="overline">FAQ</div>
-          <h2>Recruiter questions</h2>
-          <label className="search">
-            <LuSearch />
-            <input
-              aria-label="Search questions and answers"
-              type="search"
-              placeholder="Search skills, roles, demos…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
+      <div className="wrap">
+        <div className="center-title">
+          <div className="overline">Recruiter FAQ</div>
+          <h2>
+            Interactive <em>Portfolio Guide</em>
+          </h2>
         </div>
-        <div>
-          <span className="sr" role="status">
-            {matches.length} matching questions
-          </span>
-          {matches.map(([q, a, label, url]) => (
-            <details key={q}>
-              <summary>
-                {q} <LuChevronDown />
-              </summary>
-              <p>{a}</p>
-              <a className="inline" href={url} download={url === resume}>
-                {label}
-              </a>
-            </details>
-          ))}
-          {!matches.length && (
-            <p>
-              No matches.{" "}
-              <button
-                type="button"
-                className="inline"
-                onClick={() => setQuery("")}
-              >
-                Show all questions
-              </button>{" "}
-              or <a href="#contact">contact me</a>.
-            </p>
-          )}
+        <div className="guide">
+          <div>
+            <div className="guide-heading">
+              <LuMessagesSquare />
+              <div>
+                <h3>Explore my work</h3>
+                <p>
+                  Search my project notes or open a question for a short answer
+                  and a relevant link.
+                </p>
+              </div>
+            </div>
+            <label className="search">
+              <LuSearch />
+              <input
+                aria-label="Search questions and answers"
+                type="search"
+                placeholder="Search topics like RAG, testing or experience…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+          </div>
+          <div>
+            <span className="sr" role="status">
+              {matches.length} matching questions
+            </span>
+            {matches.map(([q, a, label, url]) => (
+              <details key={q}>
+                <summary>
+                  {q} <LuChevronDown />
+                </summary>
+                <p>{a}</p>
+                {url === "resume" ? (
+                  <ResumeButton />
+                ) : (
+                  <a className="inline" href={url}>
+                    {label}
+                  </a>
+                )}
+              </details>
+            ))}
+            {!matches.length && (
+              <p>
+                No matches.{" "}
+                <button
+                  type="button"
+                  className="inline"
+                  onClick={() => setQuery("")}
+                >
+                  Show all questions
+                </button>{" "}
+                or <a href="#contact">contact me</a>.
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>

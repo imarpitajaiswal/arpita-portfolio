@@ -4,7 +4,7 @@ const insights = [
     date: "Nov 2026",
     category: "Machine learning",
     excerpt:
-      "How I turned property records into buyer features, compared clustering methods and separated research findings from a synthetic dashboard demo.",
+      "I grouped property transactions by buyer and compared K-means with hierarchical clustering. The article explains which patterns came from the analysis and which labels were simulated for the public demo.",
     link: "https://imarpitajaiswal.medium.com/from-real-estate-transactions-to-buyer-intelligence-building-an-end-to-end-machine-learning-and-cdf92e510a8a",
   },
   {
@@ -12,7 +12,7 @@ const insights = [
     date: "Nov 2026",
     category: "Analytics",
     excerpt:
-      "Why leading in profit and leading in margin can mean different things, and how I explored both in a Streamlit dashboard.",
+      "A customer group can generate the most profit and still have a lower margin. I used Python and Streamlit to compare the two measures and explore what happens when the same discount applies to every order.",
     link: "https://imarpitajaiswal.medium.com/supply-chain-profitability-intelligence-building-an-interactive-analytics-framework-with-python-5a5de30c4676",
   },
 ];
@@ -27,13 +27,18 @@ export default function Insights() {
       category: "Project report",
       date: "PDF",
       link: github + "/" + p.repo + "/blob/main/" + p.report,
-      excerpt: p.summary,
+      excerpt:
+        p.id === "apl"
+          ? "How many late shipments can a team catch with a limited review queue? I compare three classifiers and examine the trade-off between false alarms and missed delays on synthetic orders."
+          : "A route can look unusually fast when shipping dates are inconsistent. I compare rankings across the original records, a screened dataset and a separate scenario to show where the conclusions change.",
     }));
   return (
     <section className="block" id="writing">
       <div className="wrap">
         <div className="overline">Writing</div>
-        <h2>Research &amp; technical articles</h2>
+        <h2>
+          Research &amp; <em>technical articles</em>
+        </h2>
         <div className="writing">
           {[...insights, ...papers].map((t) => (
             <a key={t.link} href={t.link}>

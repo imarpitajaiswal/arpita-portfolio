@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { LuArrowDown, LuDownload, LuMail } from "react-icons/lu";
+import { LuArrowDown, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { github, linkedin, email, resume } from "@/lib/projects";
+import { github, linkedin, email } from "@/lib/projects";
+import { ResumeButton, ResumePicker } from "./Resume";
 
 export default function Hero() {
   return (
@@ -16,19 +17,19 @@ export default function Hero() {
         </h1>
         <p className="role">Generative AI &amp; AI/ML Engineer</p>
         <p className="intro">
-          I build LangGraph workflows for invoice review and document search,
-          and train models to flag delivery risks.
+          I build AI applications in Python, from document search tools to
+          agents that check invoices against company policies. I also develop
+          predictive models that help teams decide which shipments need a closer
+          look.
         </p>
         <p className="expertise">
           Agentic AI <b>·</b> LLM Orchestration <b>·</b> RAG <b>·</b> FastAPI
         </p>
         <div className="actions">
           <a className="btn solid" href="#projects">
-            View projects <LuArrowDown />
+            View Projects <LuArrowDown />
           </a>
-          <a className="btn" href={resume} download>
-            GenAI résumé <LuDownload />
-          </a>
+          <ResumeButton />
         </div>
         <div className="social">
           <a href={github}>
@@ -53,12 +54,13 @@ export default function Hero() {
         <Image
           src="/portrait.webp"
           alt="Arpita Jaiswal"
-          width={376}
-          height={376}
-          sizes="(max-width: 760px) 108px, (max-width: 1100px) 30vw, 376px"
+          width={390}
+          height={390}
+          sizes="(max-width: 760px) 110px, (max-width: 1100px) 30vw, 390px"
           preload
         />
       </div>
+      <ResumePicker />
     </section>
   );
 }

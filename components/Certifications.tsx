@@ -1,3 +1,4 @@
+import { LuAward } from "react-icons/lu";
 const certificates = [
   {
     title: "Discovering the Autonomous Enterprise",
@@ -29,6 +30,7 @@ export default function Certifications() {
         <div className="certs">
           {certificates.map((c) => (
             <article key={c.title}>
+              <LuAward />
               <h3>{c.title}</h3>
               <p>
                 {c.issuer} · {c.date}

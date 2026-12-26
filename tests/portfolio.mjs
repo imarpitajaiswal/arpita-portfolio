@@ -46,7 +46,7 @@ try {
     );
     await page.goto(base, { waitUntil: "networkidle" });
     assert.equal(await page.evaluate(() => scrollY), 0);
-    assert.equal(await page.locator("#projects details").count(), 11);
+    assert.equal(await page.locator("#projects details").count(), 12);
     assert.ok(
       await page.locator(".portrait img").evaluate((el) => el.naturalWidth > 0),
     );
@@ -89,6 +89,8 @@ try {
         await img.scrollIntoViewIfNeeded();
         await img.evaluate((el) => el.decode());
       }
+      await page.locator(".hero .resume-button").click();
+      assert.equal(await page.locator("a[download]:visible").count(), 2);
       for (const a of await page.locator("a[download]:visible").all()) {
         const [file] = await Promise.all([
           page.waitForEvent("download"),
@@ -100,6 +102,31 @@ try {
           await readFile("public" + path),
         );
       }
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("#resumes").isVisible(), false);
+      await page.locator("#contact .resume-button").click();
+      await page.locator("#resumes .dismiss").click();
+      const values = page.locator("#risk-demo dd");
+      assert.deepEqual(await values.allTextContents(), [
+        "115",
+        "78",
+        "51",
+        "37",
+      ]);
+      await page.locator("#threshold").press("ArrowRight");
+      assert.deepEqual(await values.allTextContents(), [
+        "111",
+        "78",
+        "51",
+        "33",
+      ]);
+      await page.locator("#model").selectOption("Forest");
+      assert.deepEqual(await values.allTextContents(), [
+        "106",
+        "74",
+        "55",
+        "32",
+      ]);
       await page.getByRole("searchbox").fill("FAISS");
       assert.equal(await page.locator("#faq summary").count(), 1);
       await page.locator("#faq summary").click();
@@ -128,11 +155,6 @@ try {
   assert.deepEqual(errors, []);
   // Report third-party availability separately from the local test results.
   if (process.env.CHECK_PUBLIC_LINKS === "1") {
-    const candidates = [
-      "https://enterprise-agentic-rag.vercel.app/",
-      "https://ai-resume-analyzer-m12n.onrender.com/",
-      "https://supply-chain-profitability-intelligence.streamlit.app/",
-    ];
     const check = async (url) => {
       const page = await browser.newPage();
       try {
@@ -177,21 +199,6 @@ try {
             })
             .catch(() => {});
         }
-        if (url.includes("supply-chain-profitability")) {
-          const wake = page.getByRole("button", {
-            name: /get this app back up/i,
-          });
-          if (await wake.isVisible()) {
-            await wake.click();
-            await page
-              .waitForEvent("framenavigated", {
-                predicate: (f) =>
-                  f !== page.mainFrame() && f.url().includes("streamlit"),
-                timeout: 60000,
-              })
-              .catch(() => {});
-          }
-        }
         const app =
           page
             .frames()
@@ -228,7 +235,7 @@ try {
       }
     };
     await Promise.all(
-      [...new Set([...candidates, ...external])]
+      [...external]
         .filter(
           (url) => !url.includes("linkedin.com") && !url.includes("medium.com"),
         )

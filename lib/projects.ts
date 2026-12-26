@@ -9,6 +9,7 @@ export type Project = {
   repo: string;
   area: string;
   summary: string;
+  design?: string;
   stack: string[];
   flow: string[];
   status: string;
@@ -74,6 +75,8 @@ export const projects: Project[] = [
   },
   {
     id: "rag",
+    design:
+      "I separated retrieval from generation so each stage can be examined independently. Pinecone supplies the context for a question, then a Groq-hosted model drafts an answer from the retrieved text.",
     name: "Enterprise Agentic RAG",
     area: "Retrieval",
     repo: "enterprise-agentic-rag",
@@ -82,8 +85,9 @@ export const projects: Project[] = [
     stack: ["LangGraph", "Pinecone", "FastAPI", "Groq", "Docker"],
     flow: ["Question", "Pinecone search", "Groq generation", "WebSocket reply"],
     status:
-      "Implemented with a manual WebSocket client. Retrieval quality and live provider behavior still need evaluation.",
+      "The hosted chat connected to its WebSocket backend. The repository also includes a manual test client. Answer quality and live generation remain unverified.",
     code: "app/agent/graph.py",
+    demo: "https://enterprise-agentic-rag.vercel.app/",
     screen: [
       "RAG interface with a sample question and generated answer",
       980,
@@ -92,6 +96,8 @@ export const projects: Project[] = [
   },
   {
     id: "travel",
+    design:
+      "Each agent adds to the same travel plan. The flight tool looks up a route using airport codes, the hotel step searches the web, and two further steps turn those results into an itinerary.",
     name: "AI Travel Planner",
     area: "Agent workflows",
     repo: "ai-travel-planner",
@@ -111,6 +117,8 @@ export const projects: Project[] = [
   },
   {
     id: "matcher",
+    design:
+      "The input pairs a job description with the applicant’s own experience. The model drafts a revision, and a separate PDF generator handles the page layout. Applicants can review the wording for accuracy.",
     name: "Skill Matcher AI",
     area: "Résumé tooling",
     repo: "Skill-Matcher-AI",
@@ -130,6 +138,8 @@ export const projects: Project[] = [
   },
   {
     id: "docs",
+    design:
+      "I split the uploaded document into overlapping passages before embedding them. This lets the application search for relevant sections locally and send only the selected passages with the question.",
     name: "Enterprise Document Intelligence",
     area: "Document search",
     repo: "enterprise-doc-intelligence",
@@ -144,6 +154,8 @@ export const projects: Project[] = [
   },
   {
     id: "parcl",
+    design:
+      "A buyer-level view makes it possible to compare purchase patterns across groups. Filters narrow the records behind the charts, so a viewer can see how the mix changes across segments.",
     name: "Parcl Real Estate Intelligence",
     area: "Buyer segmentation",
     repo: "Parcl-Real-Estate-Intelligence-Demo",
@@ -158,6 +170,8 @@ export const projects: Project[] = [
   },
   {
     id: "supply",
+    design:
+      "I calculate group totals and margins before applying a discount scenario. Keeping the baseline visible lets a viewer distinguish the original figures from the simulated revenue and profit.",
     name: "Supply Chain Profitability Intelligence",
     area: "Decision analytics",
     repo: "Supply-Chain-Profitability-Intelligence",
@@ -173,9 +187,12 @@ export const projects: Project[] = [
     status:
       "Interactive scenario analysis on synthetic demonstration data. The repository includes data validation scripts.",
     code: "app_v2.py",
+    demo: "https://supply-chain-profitability-intelligence.streamlit.app/",
   },
   {
     id: "apl",
+    design:
+      "The pipeline groups line items by order and checks for conflicting values before fitting the models. A dispatcher can adjust the cutoff to balance review capacity against the risk of missing a delay.",
     name: "APL Late Delivery Risk",
     area: "Predictive ML",
     repo: "apl-late-delivery-risk",
@@ -191,10 +208,13 @@ export const projects: Project[] = [
     status:
       "1,200 synthetic orders, including 240 held out for evaluation. Unit tests cover grouping, conflicting records and threshold behavior.",
     code: "risk.py",
+    demo: "#risk-demo",
     report: "docs/Research-Paper.pdf",
   },
   {
     id: "nassau",
+    design:
+      "I flag suspicious dates before summarising the intervals by route. Keeping the recorded and screened views separate shows how much of a ranking depends on the treatment of individual records.",
     name: "Nassau Shipping Routes",
     area: "Route analytics",
     repo: "nassau-shipping-routes",
@@ -212,5 +232,26 @@ export const projects: Project[] = [
     code: "routes.py",
     demo: "https://imarpitajaiswal.github.io/nassau-shipping-routes/",
     report: "docs/research-paper.pdf",
+  },
+  {
+    id: "analyzer",
+    name: "AI Resume Analyzer",
+    repo: "ai-resume-analyzer",
+    area: "Text similarity",
+    summary:
+      "Compares the text of a sample PDF with three built-in job profiles and highlights matching skills.",
+    design:
+      "The application extracts text from a PDF, checks a weighted list of keywords and uses TF-IDF vectors to compare the document with each job profile.",
+    stack: ["Python", "Flask", "PyPDF2", "scikit-learn"],
+    flow: [
+      "PDF text",
+      "Keyword matching",
+      "TF-IDF vectors",
+      "Cosine similarity",
+    ],
+    status:
+      "The interface accepts PDFs. The comparison is a heuristic and has not been validated against hiring outcomes. Use fictional documents only.",
+    code: "main.py",
+    demo: "https://ai-resume-analyzer-m12n.onrender.com/",
   },
 ];
