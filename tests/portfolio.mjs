@@ -128,46 +128,69 @@ try {
   assert.deepEqual(errors, []);
   // Report third-party availability separately from the local test results.
   if (process.env.CHECK_PUBLIC_LINKS === "1") {
-    for (const url of external) {
+    const candidates = [
+      "https://enterprise-agentic-rag.vercel.app/",
+      "https://ai-resume-analyzer-m12n.onrender.com/",
+      "https://supply-chain-profitability-intelligence.streamlit.app/",
+    ];
+    const check = async (url) => {
       const page = await browser.newPage();
       try {
         const result = await page.goto(url, {
           waitUntil: "domcontentloaded",
-          timeout: 25000,
+          timeout: 70000,
         });
-        if (url.includes("streamlit.app"))
+        if (url.includes("streamlit.app")) {
           await page
-            .locator("iframe")
-            .first()
-            .waitFor({ timeout: 10000 })
+            .waitForEvent("framenavigated", {
+              predicate: (frame) =>
+                frame !== page.mainFrame() && frame.url().includes("streamlit"),
+              timeout: 6000,
+            })
             .catch(() => {});
+        }
         const app =
           page
             .frames()
             .find(
-              (f) =>
-                f !== page.mainFrame() && f.url().includes("streamlit.app"),
+              (f) => f !== page.mainFrame() && f.url().includes("streamlit"),
             ) || page.mainFrame();
         if (url.includes("streamlit.app"))
           await app
-            .locator("h1, h2, [data-testid=stException], [data-testid=stAlert]")
+            .locator(
+              'h1,h2,[data-testid="stException"],[data-testid="stAlert"]',
+            )
             .first()
-            .waitFor({ timeout: 15000 })
+            .waitFor({ timeout: 22000 })
+            .catch(() => {});
+        if (url.includes("enterprise-agentic-rag"))
+          await page
+            .getByText(/WebSocket connection established/i)
+            .waitFor({ timeout: 65000 })
             .catch(() => {});
         console.log(
+          "Demo:",
           url,
           result?.status(),
+          new URL(page.url()).hostname,
           await page.title(),
-          (await app.locator("body").innerText({ timeout: 3000 }))
+          (await app.locator("body").innerText({ timeout: 4000 }))
             .replace(/\s+/g, " ")
-            .slice(0, 135),
+            .slice(0, 180),
         );
       } catch {
         console.log("::warning::Could not check " + url);
       } finally {
         await page.close();
       }
-    }
+    };
+    await Promise.all(
+      [...new Set([...candidates, ...external])]
+        .filter(
+          (url) => !url.includes("linkedin.com") && !url.includes("medium.com"),
+        )
+        .map(check),
+    );
   }
 } finally {
   await browser?.close();
