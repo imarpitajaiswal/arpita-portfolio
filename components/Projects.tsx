@@ -5,6 +5,45 @@ import { FaGithub, FaExternalLinkAlt, FaDatabase, FaBrain, FaFileAlt, FaServer, 
 
 const projects = [
   {
+    title: "AI Talent Engine",
+    description: "Three-question interview practice with LangGraph interviewer and evaluator nodes, WebSocket interaction and aggregate model-generated scores.",
+    tech: ["Python","LangGraph","FastAPI","WebSockets"],
+    github: "https://github.com/imarpitajaiswal/ai-talent-engine",
+    live: "https://github.com/imarpitajaiswal/ai-talent-engine/blob/main/app/agent/scoring.py",
+    detail: "Scoring code",
+    Visual: () => (
+      <div className="flex items-center justify-center w-full h-full gap-3 text-gray-400">
+        <FaServer className="text-xl" /><span aria-hidden="true">→</span><FaBrain className="text-2xl" /><span aria-hidden="true">→</span><FaCogs className="text-xl" />
+      </div>
+    )
+  },
+  {
+    title: "ERP Reconciliation Swarm",
+    description: "Bounded review workflow with async SQL ledger lookup on synthetic invoice data, scoped Pinecone policy retrieval and manual review outcomes.",
+    tech: ["LangGraph","SQLAlchemy","Pinecone","FastAPI"],
+    github: "https://github.com/imarpitajaiswal/enterprise-erp-reconciliation-swarm",
+    live: "https://github.com/imarpitajaiswal/enterprise-erp-reconciliation-swarm/blob/main/app/agents/nodes.py",
+    detail: "Workflow code",
+    Visual: () => (
+      <div className="flex items-center justify-center w-full h-full gap-3 text-gray-400">
+        <FaServer className="text-xl" /><span aria-hidden="true">→</span><FaBrain className="text-2xl" /><span aria-hidden="true">→</span><FaCogs className="text-xl" />
+      </div>
+    )
+  },
+  {
+    title: "EAIOS",
+    description: "Full-stack conversation prototype with Next.js, FastAPI, JWT validation and in-memory LangGraph checkpoints.",
+    tech: ["Next.js","FastAPI","LangGraph","PostgreSQL"],
+    github: "https://github.com/imarpitajaiswal/eaios-orchestration-engine",
+    live: "https://github.com/imarpitajaiswal/eaios-orchestration-engine/blob/main/backend/app/agents/graph.py",
+    detail: "Graph code",
+    Visual: () => (
+      <div className="flex items-center justify-center w-full h-full gap-3 text-gray-400">
+        <FaServer className="text-xl" /><span aria-hidden="true">→</span><FaBrain className="text-2xl" /><span aria-hidden="true">→</span><FaCogs className="text-xl" />
+      </div>
+    )
+  },
+  {
     title: "PDF Question Answering",
     description: "Search one PDF with local embeddings and FAISS. A Groq model receives the question and up to three passages to generate an answer.",
     tech: ["Python","LangChain","FAISS","Groq"],
