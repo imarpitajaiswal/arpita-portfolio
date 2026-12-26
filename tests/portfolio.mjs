@@ -1,0 +1,175 @@
+// Run npm run build, then npm test. Set CHROME_PATH if Chrome is not installed in the usual location.
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium } from "playwright-core";
+const base = "http://127.0.0.1:3198";
+const server = spawn(
+  process.execPath,
+  ["node_modules/next/dist/bin/next", "start", "-p", "3198", "-H", "127.0.0.1"],
+  { stdio: "inherit" },
+);
+const errors = [];
+const external = new Set();
+let browser;
+try {
+  for (let i = 0; i < 60; i++) {
+    if (server.exitCode !== null) throw Error("Test server stopped");
+    if (
+      await fetch(base)
+        .then((r) => r.ok)
+        .catch(() => false)
+    )
+      break;
+    await delay(250);
+  }
+  browser = await chromium.launch(
+    process.env.CHROME_PATH
+      ? { executablePath: process.env.CHROME_PATH }
+      : { channel: "chrome" },
+  );
+  for (const width of [390, 1440, 320, 768, 1024, 1280]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 850 },
+      reducedMotion: "reduce",
+    });
+    page.setDefaultTimeout(8000);
+    page.on("pageerror", (e) => errors.push(e.message));
+    let submissions = 0;
+    // Simulate both responses without delivering mail.
+    await page.route("https://api.web3forms.com/**", (route) =>
+      route.fulfill({
+        headers: { "Access-Control-Allow-Origin": "*" },
+        json: { success: ++submissions === 2 },
+      }),
+    );
+    await page.goto(base, { waitUntil: "networkidle" });
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(await page.locator("#projects details").count(), 11);
+    assert.ok(
+      await page.locator(".portrait img").evaluate((el) => el.naturalWidth > 0),
+    );
+    const links = await page
+      .locator("a")
+      .evaluateAll((els) => els.map((a) => a.getAttribute("href")));
+    for (const url of links) {
+      assert.ok(url && url !== "#");
+      if (url.startsWith("#")) assert.equal(await page.locator(url).count(), 1);
+      if (url.startsWith("https:") && !url.startsWith("https://github.com/"))
+        external.add(url);
+    }
+    if (width < 761) {
+      await page.locator(".menu").click();
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("nav").isVisible(), false);
+      await page.locator(".menu").click();
+    }
+    await page.locator('nav a[href="#projects"]').click();
+    await page.waitForURL(base + "/#projects");
+    const top = (await page.locator("#projects").boundingBox()).y;
+    assert.ok(top >= 60 && top < 110);
+    await page
+      .locator("#projects details")
+      .evaluateAll((nodes) => nodes.forEach((d) => (d.open = true)));
+    assert.deepEqual(
+      await page.evaluate(() =>
+        [...document.querySelectorAll("main *")]
+          .filter(
+            (el) =>
+              el.getBoundingClientRect().right > innerWidth + 1 ||
+              el.getBoundingClientRect().left < -1,
+          )
+          .map((el) => el.tagName),
+      ),
+      [],
+    );
+    if (width === 390 || width === 1440) {
+      for (const img of await page.locator("figure img").all()) {
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate((el) => el.decode());
+      }
+      for (const a of await page.locator("a[download]:visible").all()) {
+        const [file] = await Promise.all([
+          page.waitForEvent("download"),
+          a.click(),
+        ]);
+        const path = await a.getAttribute("href");
+        assert.deepEqual(
+          await readFile(await file.path()),
+          await readFile("public" + path),
+        );
+      }
+      await page.getByRole("searchbox").fill("FAISS");
+      assert.equal(await page.locator("#faq summary").count(), 1);
+      await page.locator("#faq summary").click();
+      assert.ok(await page.locator("#faq details[open]").isVisible());
+      const submit = page.locator("form button");
+      await submit.click();
+      assert.equal(await page.locator("form:invalid").count(), 1);
+      await page.fill("#name", "Example recruiter");
+      await page.fill("#email", "sample@example.com");
+      await page.fill("#message", " ".repeat(14));
+      await submit.click();
+      await page.locator("form p.error").waitFor();
+      assert.equal(submissions, 0);
+      await page.fill("#message", "Example recruitment message");
+      await submit.click();
+      await page.getByText(/Please retry/).waitFor();
+      assert.ok(await page.inputValue("#message"));
+      await submit.click();
+      await page.locator("form p.sent").waitFor();
+      assert.equal(await page.inputValue("#message"), "");
+      assert.equal(submissions, 2);
+    }
+    await page.close();
+    console.log("Passed at " + width + " px");
+  }
+  assert.deepEqual(errors, []);
+  // Report third-party availability separately from the local test results.
+  if (process.env.CHECK_PUBLIC_LINKS === "1") {
+    for (const url of external) {
+      const page = await browser.newPage();
+      try {
+        const result = await page.goto(url, {
+          waitUntil: "domcontentloaded",
+          timeout: 25000,
+        });
+        if (url.includes("streamlit.app"))
+          await page
+            .locator("iframe")
+            .first()
+            .waitFor({ timeout: 10000 })
+            .catch(() => {});
+        const app =
+          page
+            .frames()
+            .find(
+              (f) =>
+                f !== page.mainFrame() && f.url().includes("streamlit.app"),
+            ) || page.mainFrame();
+        if (url.includes("streamlit.app"))
+          await app
+            .locator("h1, h2, [data-testid=stException], [data-testid=stAlert]")
+            .first()
+            .waitFor({ timeout: 15000 })
+            .catch(() => {});
+        console.log(
+          url,
+          result?.status(),
+          await page.title(),
+          (await app.locator("body").innerText({ timeout: 3000 }))
+            .replace(/\s+/g, " ")
+            .slice(0, 135),
+        );
+      } catch {
+        console.log("::warning::Could not check " + url);
+      } finally {
+        await page.close();
+      }
+    }
+  }
+} finally {
+  await browser?.close();
+  server.kill();
+}

@@ -1050,3 +1050,40 @@ footer {
     animation: none !important;
   }
 }
+.availability span {
+  display: none;
+}
+@media (max-width: 760px) {
+  .hero {
+    position: relative;
+    gap: 20px;
+    padding-top: 40px;
+  }
+  .availability {
+    position: absolute;
+    left: 143px;
+    top: 72px;
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    gap: 3px 11px;
+    align-items: center;
+    line-height: 1.5;
+  }
+  .availability span {
+    display: block;
+    grid-column: 2;
+    color: var(--muted);
+  }
+  .availability i {
+    margin: 0;
+  }
+}
+@media (max-width: 360px) {
+  .availability {
+    left: 126px;
+    gap: 3px 7px;
+  }
+  .portrait {
+    width: 96px;
+  }
+}

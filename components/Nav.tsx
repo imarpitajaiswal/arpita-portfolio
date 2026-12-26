@@ -20,7 +20,7 @@ export default function Nav() {
       <div className="wrap bar">
         <a
           className="logo"
-          aria-label="Arpita Jaiswal, home"
+          aria-label="AJ. Arpita Jaiswal, home"
           href="#home"
           onClick={() => setOpen(false)}
         >

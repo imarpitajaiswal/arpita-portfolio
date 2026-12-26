@@ -9,15 +9,15 @@ export default function Hero() {
       <div className="bio">
         <div className="availability">
           <i />
-          Open to remote roles
+          Open to remote roles<span>Delhi, India</span>
         </div>
         <h1 id="person">
           Arpita <span>Jaiswal</span>
         </h1>
         <p className="role">Generative AI &amp; AI/ML Engineer</p>
         <p className="intro">
-          I build AI tools that search documents, review invoices and keep track
-          of conversations across sessions.
+          I build LangGraph workflows for invoice review and document search,
+          and train models to flag delivery risks.
         </p>
         <p className="expertise">
           Agentic AI <b>·</b> LLM Orchestration <b>·</b> RAG <b>·</b> FastAPI
