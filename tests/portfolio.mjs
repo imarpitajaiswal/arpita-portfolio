@@ -136,10 +136,38 @@ try {
     const check = async (url) => {
       const page = await browser.newPage();
       try {
-        const result = await page.goto(url, {
+        if (url.includes("enterprise-agentic-rag")) {
+          const health = await browser.newPage();
+          try {
+            await health.goto("https://enterprise-agentic-rag.onrender.com/", {
+              waitUntil: "domcontentloaded",
+              timeout: 70000,
+            });
+            await health
+              .getByText(/healthy/)
+              .waitFor({ timeout: 70000 })
+              .catch(() => {});
+            console.log(
+              "Demo: RAG health",
+              await health.title(),
+              (await health.locator("body").innerText()).slice(0, 90),
+            );
+          } finally {
+            await health.close();
+          }
+        }
+        let result = await page.goto(url, {
           waitUntil: "domcontentloaded",
           timeout: 70000,
         });
+        if (url.includes("ai-resume-analyzer")) {
+          await page
+            .locator("input[type=file]")
+            .waitFor({ state: "attached", timeout: 85000 })
+            .catch(() => {});
+          if (await page.locator("input[type=file]").count())
+            result = await page.reload({ waitUntil: "domcontentloaded" });
+        }
         if (url.includes("streamlit.app")) {
           await page
             .waitForEvent("framenavigated", {
@@ -148,6 +176,21 @@ try {
               timeout: 6000,
             })
             .catch(() => {});
+        }
+        if (url.includes("supply-chain-profitability")) {
+          const wake = page.getByRole("button", {
+            name: /get this app back up/i,
+          });
+          if (await wake.isVisible()) {
+            await wake.click();
+            await page
+              .waitForEvent("framenavigated", {
+                predicate: (f) =>
+                  f !== page.mainFrame() && f.url().includes("streamlit"),
+                timeout: 60000,
+              })
+              .catch(() => {});
+          }
         }
         const app =
           page
