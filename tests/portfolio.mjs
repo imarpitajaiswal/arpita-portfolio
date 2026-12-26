@@ -50,6 +50,10 @@ try {
     assert.ok(
       await page.locator(".portrait img").evaluate((el) => el.naturalWidth > 0),
     );
+    assert.match(
+      decodeURIComponent(await page.locator(".portrait img").evaluate((el) => el.currentSrc)),
+      /\/static\/media\/portrait\.[^/]+\.webp/,
+    );
     const links = await page
       .locator("a")
       .evaluateAll((els) => els.map((a) => a.getAttribute("href")));

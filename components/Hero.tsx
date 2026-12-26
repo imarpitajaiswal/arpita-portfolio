@@ -1,4 +1,5 @@
 import Image from "next/image";
+import portrait from "@/public/portrait.webp";
 import { LuArrowDown, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { github, linkedin, email } from "@/lib/projects";
@@ -52,7 +53,7 @@ export default function Hero() {
           <i />
         </div>
         <Image
-          src="/portrait.webp"
+          src={portrait}
           alt="Arpita Jaiswal"
           width={390}
           height={390}
