@@ -1,0 +1,26 @@
+name: Portfolio preview
+on:
+  push:
+    branches: [preview/recruiter-portfolio]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Prepare portrait for preview review
+        run: node -e "require('sharp')('public/profile.png').rotate().resize(880,880).webp({quality:90}).toFile('portrait.webp')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-portrait
+          path: portrait.webp
+          retention-days: 1
+      - run: npm run lint
+      - run: npm run build
