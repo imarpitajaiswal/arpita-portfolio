@@ -1,8 +1,7 @@
 import Image from "next/image";
 import portrait from "@/public/portrait.webp";
-import { LuArrowDown, LuMail } from "react-icons/lu";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { github, linkedin, email } from "@/lib/projects";
+import { LuArrowDown } from "react-icons/lu";
+import SocialLinks from "./SocialLinks";
 import { ResumeButton, ResumePicker } from "./Resume";
 
 export default function Hero() {
@@ -11,41 +10,40 @@ export default function Hero() {
       <div className="bio">
         <div className="availability">
           <i />
-          Open to remote roles<span>Delhi, India</span>
+          Open to Remote Opportunities<span>Delhi, India</span>
         </div>
         <h1 id="person">
           Arpita <span>Jaiswal</span>
         </h1>
         <p className="role">Generative AI &amp; AI/ML Engineer</p>
         <p className="intro">
-          I build AI applications in Python, from document search tools to
-          agents that check invoices against company policies. I also develop
-          predictive models that help teams decide which shipments need a closer
-          look.
+          I build AI applications with large language models, agentic workflows
+          and retrieval-augmented generation (RAG). My work ranges from
+          orchestrating invoice reviews with LangGraph to predicting delivery
+          risk with machine learning.
         </p>
-        <p className="expertise">
-          Agentic AI <b>·</b> LLM Orchestration <b>·</b> RAG <b>·</b> FastAPI
+        <p className="degree">
+          MCA in Artificial Intelligence &amp; Machine Learning
         </p>
+        <ul className="tags expertise" aria-label="Core skills">
+          {[
+            "Generative AI",
+            "Agentic AI",
+            "LangGraph",
+            "RAG",
+            "FastAPI",
+            "Python",
+          ].map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
         <div className="actions">
           <a className="btn solid" href="#projects">
             View Projects <LuArrowDown />
           </a>
           <ResumeButton />
         </div>
-        <div className="social">
-          <a href={github}>
-            <FaGithub />
-            GitHub
-          </a>
-          <a href={linkedin}>
-            <FaLinkedin />
-            LinkedIn
-          </a>
-          <a href={"mailto:" + email}>
-            <LuMail />
-            Email
-          </a>
-        </div>
+        <SocialLinks />
       </div>
       <div className="portrait">
         <div className="orbit" aria-hidden="true">

@@ -1,7 +1,7 @@
-name: Portfolio preview
+name: Portfolio checks
 on:
   push:
-    branches: [preview/recruiter-portfolio]
+    branches: [preview/recruiter-portfolio, main]
 permissions:
   contents: read
 jobs:
@@ -16,8 +16,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+        if: github.ref_name != 'main'
       - run: npm run build
+        if: github.ref_name != 'main'
       - run: npm test
         env:
-          CHECK_PUBLIC_LINKS: "1"
+          CHECK_PUBLIC_LINKS: ${{ github.ref_name != 'main' && '1' || '0' }}
+          CHECK_PRODUCTION: ${{ github.ref_name == 'main' && '1' || '0' }}
           CHROME_PATH: /usr/bin/google-chrome

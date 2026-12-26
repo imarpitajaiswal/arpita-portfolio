@@ -4,17 +4,48 @@ import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright-core";
-const base = "http://127.0.0.1:3198";
-const server = spawn(
-  process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "-p", "3198", "-H", "127.0.0.1"],
-  { stdio: "inherit" },
-);
+const live = process.env.CHECK_PRODUCTION === "1";
+const base = live
+  ? "https://arpita-portfolio-puce.vercel.app"
+  : "http://127.0.0.1:3198";
+const server = live
+  ? null
+  : spawn(
+      process.execPath,
+      [
+        "node_modules/next/dist/bin/next",
+        "start",
+        "-p",
+        "3198",
+        "-H",
+        "127.0.0.1",
+      ],
+      { stdio: "inherit" },
+    );
 const errors = [];
 const external = new Set();
 let browser;
 try {
-  for (let i = 0; i < 60; i++) {
+  if (live) {
+    // The production alias may still serve the previous release during deployment.
+    for (let attempt = 0; attempt < 36; attempt++) {
+      const published = await fetch(base, {
+        signal: AbortSignal.timeout(10000),
+      })
+        .then(
+          async (response) =>
+            response.ok &&
+            (await response.text()).includes("Open to Remote Opportunities"),
+        )
+        .catch(() => false);
+      if (published) break;
+      if (attempt === 35)
+        throw Error("Timed out waiting for the updated production page");
+      await delay(5000);
+    }
+    console.log("Checking public deployment", base);
+  }
+  for (let i = 0; server && i < 60; i++) {
     if (server.exitCode !== null) throw Error("Test server stopped");
     if (
       await fetch(base)
@@ -44,16 +75,45 @@ try {
         json: { success: ++submissions === 2 },
       }),
     );
-    await page.goto(base, { waitUntil: "networkidle" });
+    const response = await page.goto(base, { waitUntil: "networkidle" });
+    assert.equal(response?.status(), 200);
+    if (live) {
+      assert.equal(
+        await page.locator("meta[name=robots][content*=noindex]").count(),
+        0,
+      );
+      assert.equal(await page.locator(".apps a").count(), 7);
+    }
     assert.equal(await page.evaluate(() => scrollY), 0);
     assert.equal(await page.locator("#projects details").count(), 12);
     assert.ok(
       await page.locator(".portrait img").evaluate((el) => el.naturalWidth > 0),
     );
     assert.match(
-      decodeURIComponent(await page.locator(".portrait img").evaluate((el) => el.currentSrc)),
+      decodeURIComponent(
+        await page.locator(".portrait img").evaluate((el) => el.currentSrc),
+      ),
       /\/static\/media\/portrait\.[^/]+\.webp/,
     );
+    assert.equal(await page.locator(".hero .expertise li").count(), 6);
+    assert.equal(await page.locator(".internships article").count(), 3);
+    assert.equal(await page.locator("#education article").count(), 2);
+    for (const section of [".hero", "#contact"]) {
+      const social = page.locator(section + " .social");
+      assert.equal(await social.locator("a svg:visible").count(), 5);
+      assert.deepEqual(
+        await social
+          .locator("a")
+          .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href"))),
+        [
+          "https://github.com/imarpitajaiswal",
+          "https://www.linkedin.com/in/imarpitajaiswal/",
+          "https://medium.com/@imarpitajaiswal",
+          "https://x.com/imarpitajaiswal",
+          "mailto:jaiswalarpita222@gmail.com",
+        ],
+      );
+    }
     const links = await page
       .locator("a")
       .evaluateAll((els) => els.map((a) => a.getAttribute("href")));
@@ -135,23 +195,25 @@ try {
       assert.equal(await page.locator("#faq summary").count(), 1);
       await page.locator("#faq summary").click();
       assert.ok(await page.locator("#faq details[open]").isVisible());
-      const submit = page.locator("form button");
-      await submit.click();
-      assert.equal(await page.locator("form:invalid").count(), 1);
-      await page.fill("#name", "Example recruiter");
-      await page.fill("#email", "sample@example.com");
-      await page.fill("#message", " ".repeat(14));
-      await submit.click();
-      await page.locator("form p.error").waitFor();
-      assert.equal(submissions, 0);
-      await page.fill("#message", "Example recruitment message");
-      await submit.click();
-      await page.getByText(/Please retry/).waitFor();
-      assert.ok(await page.inputValue("#message"));
-      await submit.click();
-      await page.locator("form p.sent").waitFor();
-      assert.equal(await page.inputValue("#message"), "");
-      assert.equal(submissions, 2);
+      if (!live) {
+        const submit = page.locator("form button");
+        await submit.click();
+        assert.equal(await page.locator("form:invalid").count(), 1);
+        await page.fill("#name", "Example recruiter");
+        await page.fill("#email", "sample@example.com");
+        await page.fill("#message", " ".repeat(14));
+        await submit.click();
+        await page.locator("form p.error").waitFor();
+        assert.equal(submissions, 0);
+        await page.fill("#message", "Example recruitment message");
+        await submit.click();
+        await page.getByText(/Please retry/).waitFor();
+        assert.ok(await page.inputValue("#message"));
+        await submit.click();
+        await page.locator("form p.sent").waitFor();
+        assert.equal(await page.inputValue("#message"), "");
+        assert.equal(submissions, 2);
+      }
     }
     await page.close();
     console.log("Passed at " + width + " px");
@@ -248,5 +310,5 @@ try {
   }
 } finally {
   await browser?.close();
-  server.kill();
+  server?.kill();
 }

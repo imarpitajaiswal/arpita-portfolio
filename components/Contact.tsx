@@ -2,7 +2,8 @@
 import { useState, useRef, type FormEvent } from "react";
 import { LuSend, LuArrowUpRight } from "react-icons/lu";
 import { ResumeButton } from "./Resume";
-import { github, linkedin, email } from "@/lib/projects";
+import SocialLinks from "./SocialLinks";
+import { email } from "@/lib/projects";
 
 const endpoint = "https://api.web3forms.com/submit";
 // Public Web3Forms form identifier, also used by the no-JavaScript form.
@@ -86,14 +87,14 @@ export default function Contact() {
             <h3>Hiring for an AI engineering role?</h3>
             <p>
               I’m based in Delhi, India, and open to fully remote roles and paid
-              internships. I’m particularly interested in teams building
-              retrieval systems, agent workflows and machine learning
-              applications.
+              internships in generative AI and machine learning. I’m especially
+              interested in building AI agents, document retrieval systems and
+              the APIs that connect them.
             </p>
             <p>
-              Share the role, your team’s technical focus and what you’re
-              building. I can walk you through a relevant project, its design
-              decisions and how I tested it.
+              Tell me about the role and the problem your team is solving. I’d
+              be happy to walk you through a relevant project, explain my design
+              choices and share how I tested it.
             </p>
             <div className="actions">
               <a className="btn hire" href={"mailto:" + email}>
@@ -101,14 +102,7 @@ export default function Contact() {
               </a>
               <ResumeButton />
             </div>
-            <div className="social">
-              <a href={github}>
-                GitHub <LuArrowUpRight />
-              </a>
-              <a href={linkedin}>
-                LinkedIn <LuArrowUpRight />
-              </a>
-            </div>
+            <SocialLinks />
             <a className="direct" href={"mailto:" + email}>
               {email}
             </a>
