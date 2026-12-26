@@ -1,106 +1,163 @@
-'use client';
+"use client";
+import { useState, useRef, type FormEvent } from "react";
+import { LuDownload, LuArrowUpRight } from "react-icons/lu";
+import { github, linkedin, email, resume } from "@/lib/projects";
 
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope, FaTwitter, FaPaperPlane, FaDownload } from 'react-icons/fa';
+const endpoint = "https://api.web3forms.com/submit";
+// Public Web3Forms form identifier, also used by the no-JavaScript form.
+const formId =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
+  "21721925-b331-42b3-80f7-d927604c2ff5";
 
 export default function Contact() {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const [message, setMessage] = useState("");
+  const lastSent = useRef(0);
+  function fail(reason: string) {
+    setState("error");
+    setMessage(reason);
+  }
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (state === "sending") return;
+    const form = e.currentTarget,
+      data = new FormData(form);
+    const read = (name: string) => String(data.get(name) ?? "").trim();
+    if (data.has("botcheck"))
+      return fail("Submission blocked. Please use the email link.");
+    const name = read("name"),
+      address = read("email"),
+      body = read("message");
+    if (
+      name.length < 2 ||
+      name.length > 80 ||
+      !/^\S+@[^\s@]+\.[^\s@]+$/.test(address) ||
+      address.length > 254 ||
+      body.length < 10 ||
+      body.length > 2500
+    )
+      return fail(
+        "Enter your name, a valid email and a message of 10–2,500 characters.",
+      );
+    if (Date.now() - lastSent.current < 30000)
+      return fail("Please wait 30 seconds before sending another message.");
+    data.set("name", name);
+    data.set("email", address);
+    data.set("message", body);
+    setState("sending");
+    setMessage("Sending…");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const result = await fetch(endpoint, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (!result.ok || (await result.json()).success !== true)
+        throw Error("Unconfirmed");
+      lastSent.current = Date.now();
+      form.reset();
+      setState("sent");
+      setMessage("Message submitted. Thank you for getting in touch.");
+    } catch {
+      fail(
+        "I couldn’t confirm delivery. Your message is still here. Please retry or email me directly.",
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   return (
-    <section id="contact" className="relative w-full max-w-7xl mx-auto px-6 md:px-12 py-24 min-h-[90vh] flex flex-col justify-center">
-      
-      {/* Background Glow */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 blur-[150px] rounded-full pointer-events-none -z-10" />
-
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-16 space-y-4"
-      >
-        <h2 className="font-heading text-primary text-sm md:text-lg font-medium tracking-widest uppercase">
-          // Initialize Connection
-        </h2>
-        <h3 className="font-heading text-4xl md:text-5xl font-bold text-white">
-          Let&apos;s Work <span className="text-primary-glow">Together</span>
-        </h3>
-      </motion.div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 z-10">
-        
-        {/* Left: Contact Info & CTAs */}
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="space-y-8 flex flex-col justify-center"
-        >
-          <div>
-            <h4 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
-              Ready to build the future?
-            </h4>
-            <p className="font-body text-gray-400 leading-relaxed text-sm md:text-base">
-              Whether you need a scalable Agentic AI system, a high-performance web architecture, or just want to talk tech—my inbox is always open. Let&apos;s engineer something extraordinary.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <a 
-              href="mailto:jaiswalarpita222@gmail.com?subject=Inquiry from Portfolio: Let's Work Together"
-              className="flex items-center justify-center gap-2 bg-primary/20 text-primary border border-primary/50 hover:bg-primary/40 hover:shadow-neon-purple px-6 py-3 rounded-xl font-heading font-semibold transition-all duration-300"
-            >
-              Hire Me <FaPaperPlane size={14} />
+    <section className="block" id="contact">
+      <div className="wrap split">
+        <div>
+          <div className="overline">Contact</div>
+          <h2>Get in touch</h2>
+          <p>
+            Based in Delhi, India. Available for fully remote engineering roles
+            and paid internships.
+          </p>
+          <a className="direct" href={"mailto:" + email}>
+            {email} <LuArrowUpRight />
+          </a>
+          <div className="actions">
+            <a className="btn solid" download href={resume}>
+              GenAI résumé <LuDownload />
             </a>
-            <a 
+            <a
+              className="btn"
+              download="Arpita-Jaiswal-AI-ML.pdf"
               href="/resume.pdf"
-              download
-              className="flex items-center justify-center gap-2 bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/30 px-6 py-3 rounded-xl font-heading font-semibold transition-all duration-300"
             >
-              Download Resume <FaDownload size={14} />
+              AI/ML résumé <LuDownload />
             </a>
           </div>
-
-          <div className="pt-8 border-t border-white/10">
-            <p className="text-sm font-mono text-gray-500 mb-4 uppercase tracking-widest">Connect via Network</p>
-            <div className="flex gap-6 text-2xl text-gray-400">
-              <a href="https://github.com/imarpitajaiswal" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-all transform hover:-translate-y-1"><FaGithub /></a>
-              <a href="https://www.linkedin.com/in/imarpitajaiswal" target="_blank" rel="noopener noreferrer" className="hover:text-[#0A66C2] transition-all transform hover:-translate-y-1"><FaLinkedin /></a>
-              <a href="mailto:jaiswalarpita222@gmail.com" className="hover:text-primary transition-all transform hover:-translate-y-1"><FaEnvelope /></a>
-              <a href="#" className="opacity-50 cursor-not-allowed hover:text-gray-400"><FaTwitter /></a>
-            </div>
+          <div className="social">
+            <a href={github}>
+              GitHub <LuArrowUpRight />
+            </a>
+            <a href={linkedin}>
+              LinkedIn <LuArrowUpRight />
+            </a>
           </div>
-        </motion.div>
-
-        {/* Right: Glassmorphism Form */}
-        <motion.div 
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <form action="https://api.web3forms.com/submit" method="POST" className="bg-glass-bg backdrop-blur-xl border border-glass-border shadow-glass rounded-2xl p-6 md:p-8 space-y-6">
-            <input type="hidden" name="access_key" value="21721925-b331-42b3-80f7-d927604c2ff5" />
-            
-            <div className="space-y-2">
-              <label htmlFor="name" className="text-xs font-mono tracking-widest text-gray-400 uppercase">Name</label>
-              <input type="text" name="name" required placeholder="Your Name" className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-secondary/50 focus:bg-white/5 transition-all" />
-            </div>
-            
-            <div className="space-y-2">
-              <label htmlFor="email" className="text-xs font-mono tracking-widest text-gray-400 uppercase">Email</label>
-              <input type="email" name="email" required placeholder="your@email.com" className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-secondary/50 focus:bg-white/5 transition-all" />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="message" className="text-xs font-mono tracking-widest text-gray-400 uppercase">Message</label>
-              <textarea name="message" required rows={4} placeholder="How can I help you?" className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-secondary/50 focus:bg-white/5 transition-all resize-none"></textarea>
-            </div>
-
-            <button type="submit" className="w-full py-4 rounded-xl bg-secondary/10 text-secondary border border-secondary/30 hover:bg-secondary/20 hover:shadow-neon-blue font-heading font-bold tracking-wide transition-all uppercase text-sm flex items-center justify-center gap-2 group">
-              Transmit Message <FaPaperPlane className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+        </div>
+        <form action={endpoint} method="post" onSubmit={submit}>
+          <input name="access_key" type="hidden" value={formId} />
+          <input
+            name="subject"
+            type="hidden"
+            value="Technical portfolio enquiry"
+          />
+          <input
+            type="checkbox"
+            name="botcheck"
+            hidden
+            tabIndex={-1}
+            autoComplete="off"
+            aria-label="Leave empty"
+          />
+          <fieldset disabled={state === "sending"}>
+            <label htmlFor="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={80}
+            />
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+            />
+            <label htmlFor="message">Message</label>
+            <textarea
+              name="message"
+              id="message"
+              minLength={10}
+              maxLength={2500}
+              required
+              rows={4}
+              placeholder="Tell me about the role or project…"
+            />
+            <button className="btn solid" type="submit">
+              {state === "sending" ? "Sending…" : "Send message"}
+              <LuArrowUpRight />
             </button>
-          </form>
-        </motion.div>
-
+          </fieldset>
+          <p role="status" className={state}>
+            {message}
+          </p>
+        </form>
       </div>
     </section>
   );

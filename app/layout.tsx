@@ -1,40 +1,42 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Optimize font loading
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
+  display: "swap",
+});
+const title = "Arpita Jaiswal | Generative AI & AI/ML Engineer";
+const description =
+  "Explore Arpita Jaiswal’s Agentic AI, LLM orchestration, RAG and machine learning projects with LangGraph, FastAPI and Python. Open to remote engineering roles.";
+const url = "https://arpita-portfolio-puce.vercel.app";
+const images = [{ url: "/share.png", width: 1200, height: 630, alt: title }];
 export const metadata: Metadata = {
-  title: "Arpita Jaiswal | AI/ML Engineer",
-  description: "Explore Python projects in machine learning, document retrieval and logistics analytics by Arpita Jaiswal.",
-  keywords: ["AI Engineer", "Generative AI", "Machine Learning", "Next.js", "Python", "Arpita Jaiswal"],
+  metadataBase: new URL(url),
+  title,
+  description,
   authors: [{ name: "Arpita Jaiswal" }],
+  alternates: { canonical: url },
+  robots: { index: process.env.VERCEL_ENV !== "preview", follow: true },
   openGraph: {
-    title: "Arpita Jaiswal | AI/ML Engineer",
-    description: "Explore Python projects in machine learning, document retrieval and logistics analytics by Arpita Jaiswal.",
-    url: "https://arpita-portfolio-puce.vercel.app",
-    siteName: "Arpita Jaiswal Portfolio",
-    locale: "en_US",
+    title,
+    description,
+    url,
     type: "website",
+    images,
+    siteName: "Arpita Jaiswal",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Arpita Jaiswal | AI/ML Engineer",
-    description: "Explore Python projects in machine learning, document retrieval and logistics analytics by Arpita Jaiswal.",
-  },
+  twitter: { card: "summary_large_image", title, description, images },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans bg-[#050505] text-white antialiased selection:bg-white/20 selection:text-white`}>
-        {children}
-      </body>
+    <html lang="en">
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }

@@ -15,12 +15,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Prepare portrait for preview review
-        run: node -e "require('sharp')('public/profile.png').rotate().resize(880,880).webp({quality:90}).toFile('portrait.webp')"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preview-portrait
-          path: portrait.webp
-          retention-days: 1
       - run: npm run lint
       - run: npm run build
+      - name: Check external application pages
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          const links = [...readFileSync('lib/projects.ts','utf8').matchAll(/demo:\s*"(https:[^"]+)"/g)];
+          await Promise.all(links.map(async ([,url])=>{
+            try {
+              const response=await fetch(url,{signal:AbortSignal.timeout(25000)});
+              const html=await response.text();
+              console.log(url,response.status,new URL(response.url).hostname,html.match(/<title>(.*?)<\/title>/i)?.[1]);
+              if (!response.ok) console.log('::warning::Review demo availability at '+url);
+            } catch { console.log('::warning::Could not check '+url) }
+          }));
+          JS

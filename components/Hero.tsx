@@ -1,97 +1,63 @@
-'use client';
-
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import Image from "next/image";
+import { LuArrowDown, LuDownload, LuMail } from "react-icons/lu";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { github, linkedin, email, resume } from "@/lib/projects";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-20 pb-16 px-6 md:px-12 overflow-hidden w-full max-w-7xl mx-auto">
-      
-      {/* Extremely subtle background grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff11_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none -z-10" />
-
-      <div className="grid md:grid-cols-2 gap-16 items-center w-full z-10">
-        
-        {/* Left: Introduction */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-8"
-        >
-          <div className="space-y-4">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1]">
-              Arpita <br className="hidden md:block" />
-              <span className="text-gray-400">Jaiswal</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-gray-400 leading-relaxed max-w-lg font-body">
-              AI/ML engineer building document search tools and predictive models in Python. Open to fully remote roles and paid internships.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 pt-4">
-            {/* Primary CTA */}
-            <a 
-              href="#projects"
-              className="px-6 py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-gray-200 transition-colors duration-300 flex items-center justify-center"
-            >
-              Explore projects
-            </a>
-            {/* Secondary CTA */}
-            <a 
-              href="/resume.pdf"
-              download
-              className="px-6 py-3 rounded-lg bg-transparent border border-white/20 text-white font-medium text-sm hover:bg-white/5 transition-colors duration-300 flex items-center justify-center"
-            >
-              Download Resume
-            </a>
-          </div>
-
-          {/* Social Icons - Clean and Minimal */}
-          <div className="flex gap-6 pt-6 text-xl text-gray-500">
-            {[
-              { icon: FaGithub, href: 'https://github.com/imarpitajaiswal' },
-              { icon: FaLinkedin, href: 'https://www.linkedin.com/in/imarpitajaiswal' },
-            ].map((social, i) => (
-              <a
-                key={i}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors duration-300"
-              >
-                <social.icon />
-              </a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Right: Refined Profile Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="flex justify-center md:justify-end relative"
-        >
-          <div className="relative w-64 h-64 md:w-80 md:h-80">
-            {/* Very subtle glow, not a neon ring */}
-            <div className="absolute -inset-4 rounded-full bg-white/5 blur-2xl pointer-events-none" />
-            
-            {/* Image Container */}
-            <div className="relative w-full h-full rounded-full border border-white/10 overflow-hidden bg-[#0A0A0A] flex items-center justify-center z-10 grayscale hover:grayscale-0 transition-all duration-700">
-              <Image 
-                src="/profile.png" 
-                alt="Arpita Jaiswal" 
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </div>
-        </motion.div>
+    <section className="wrap hero" aria-labelledby="person">
+      <div className="bio">
+        <div className="availability">
+          <i />
+          Open to remote roles
+        </div>
+        <h1 id="person">
+          Arpita <span>Jaiswal</span>
+        </h1>
+        <p className="role">Generative AI &amp; AI/ML Engineer</p>
+        <p className="intro">
+          I build AI tools that search documents, review invoices and keep track
+          of conversations across sessions.
+        </p>
+        <p className="expertise">
+          Agentic AI <b>·</b> LLM Orchestration <b>·</b> RAG <b>·</b> FastAPI
+        </p>
+        <div className="actions">
+          <a className="btn solid" href="#projects">
+            View projects <LuArrowDown />
+          </a>
+          <a className="btn" href={resume} download>
+            GenAI résumé <LuDownload />
+          </a>
+        </div>
+        <div className="social">
+          <a href={github}>
+            <FaGithub />
+            GitHub
+          </a>
+          <a href={linkedin}>
+            <FaLinkedin />
+            LinkedIn
+          </a>
+          <a href={"mailto:" + email}>
+            <LuMail />
+            Email
+          </a>
+        </div>
+      </div>
+      <div className="portrait">
+        <div className="orbit" aria-hidden="true">
+          <i />
+          <i />
+        </div>
+        <Image
+          src="/portrait.webp"
+          alt="Arpita Jaiswal"
+          width={376}
+          height={376}
+          sizes="(max-width: 760px) 108px, (max-width: 1100px) 30vw, 376px"
+          preload
+        />
       </div>
     </section>
   );
